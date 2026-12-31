@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ranking TVs 65” a 85” • Estoque Brasil & Palmas-TO</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            cinema: {
+              bg: '#090C12',
+              card: '#121722',
+              cardHover: '#171E2C',
+              border: '#222A3A',
+              gold: '#F59E0B',
+              cyan: '#38BDF8',
+              muted: '#94A3B8'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Reset e prevenção absoluta de rolagem horizontal no mobile */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: #05070B;
+      color: #F8FAFC;
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Slider de Orçamento otimizado para toque mobile */
+    input[type="range"].budget-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #222A3A;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].budget-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FBBF24 0%, #D97706 100%);
+      border: 3px solid #090C12;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.55);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="range"].budget-slider::-webkit-slider-thumb:active {
+      transform: scale(1.16);
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.85);
+    }
+
+    input[type="range"].budget-slider::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FBBF24 0%, #D97706 100%);
+      border: 3px solid #090C12;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.55);
+      cursor: pointer;
+    }
+
+    /* Ocultar barra de rolagem em trilhos horizontais de pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Animação suave dos cards */
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .tv-card-anim {
+      animation: cardEnter 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center">
+
+  <!-- Container Mobile-First (480px max no desktop, 100% no celular) -->
+  <div class="w-full max-w-[480px] min-h-screen bg-cinema-bg sm:border-x sm:border-cinema-border sm:shadow-[0_0_60px_rgba(0,0,0,0.9)] flex flex-col relative pb-12">
+
+    <!-- CABEÇALHO FIXO -->
+    <header class="sticky top-0 z-30 bg-cinema-bg/95 backdrop-blur-md border-b border-cinema-border px-4 py-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/30 shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+                <polyline points="17 2 12 7 7 2"></polyline>
+              </svg>
+            </span>
+            <h1 class="text-[15px] font-extrabold tracking-tight text-white truncate">
+              Ranking TVs 65” a 85” <span class="text-amber-400">• Cinema</span>
+            </h1>
+          </div>
+          <p class="text-[11px] text-cinema-muted mt-0.5 flex items-center gap-1.5 truncate">
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+            Uso Home Theater (eARC) • Palmas-TO
+          </p>
+        </div>
+
+        <span class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold bg-cinema-card border border-cinema-border text-sky-300">
+          15 Verificadas BR
+        </span>
+      </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="px-4 pt-3.5 space-y-3.5 flex-1">
+
+      <!-- PAINEL DE CONTROLES INTERATIVOS -->
+      <section aria-label="Filtros de orçamento, tamanho e tecnologia" class="bg-cinema-card border border-cinema-border rounded-2xl p-3.5 shadow-lg space-y-3.5 relative overflow-hidden">
+        <div class="absolute -top-12 -right-12 w-28 h-28 bg-amber-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+        <!-- 1. SLIDER DE ORÇAMENTO -->
+        <div>
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                Orçamento Máximo (Pix / À Vista)
+              </span>
+              <div id="budgetDisplay" class="text-xl font-black text-white tracking-tight mt-0.5">
+                Todas <span class="text-amber-400">(até R$ 10.500)</span>
+              </div>
+            </div>
+
+            <div class="bg-cinema-bg border border-cinema-border rounded-xl px-2.5 py-1.5 text-right shrink-0">
+              <span id="visibleCount" class="text-sm font-extrabold text-sky-400">15</span>
+              <span class="text-[11px] text-slate-400"> de 15 TVs</span>
+            </div>
+          </div>
+
+          <div class="py-1.5">
+            <input
+              type="range"
+              id="budgetSlider"
+              class="budget-slider"
+              min="3800"
+              max="10500"
+              step="100"
+              value="10500"
+              aria-label="Orçamento máximo em reais"
+            />
+            <div class="flex justify-between text-[10px] text-slate-500 font-semibold mt-1 px-0.5">
+              <span>R$ 3.800</span>
+              <span>R$ 7.150</span>
+              <span>R$ 10.500</span>
+            </div>
+          </div>
+
+          <!-- Atalhos Rápidos de Orçamento -->
+          <div class="grid grid-cols-4 gap-1.5 mt-2">
+            <button type="button" data-preset="5000" class="preset-btn py-1.5 px-1 rounded-xl text-[11px] font-semibold bg-cinema-bg border border-cinema-border text-slate-300 active:scale-95 transition">
+              Até R$ 5k
+            </button>
+            <button type="button" data-preset="6500" class="preset-btn py-1.5 px-1 rounded-xl text-[11px] font-semibold bg-cinema-bg border border-cinema-border text-slate-300 active:scale-95 transition">
+              Até R$ 6,5k
+            </button>
+            <button type="button" data-preset="8000" class="preset-btn py-1.5 px-1 rounded-xl text-[11px] font-semibold bg-cinema-bg border border-cinema-border text-slate-300 active:scale-95 transition">
+              Até R$ 8k
+            </button>
+            <button type="button" data-preset="10500" class="preset-btn py-1.5 px-1 rounded-xl text-[11px] font-bold bg-amber-500/20 border border-amber-500/60 text-amber-300 active:scale-95 transition">
+              Todas
+            </button>
+          </div>
+        </div>
+
+        <hr class="border-cinema-border/70" />
+
+        <!-- 2. FILTRO POR TAMANHO (POLEGADAS) -->
+        <div class="space-y-1.5">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+            Tamanho da Tela
+          </span>
+          <div id="sizeFilterGroup" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button type="button" data-size="all" class="size-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-500 text-slate-950 transition">
+              Todas (65”-85”)
+            </button>
+            <button type="button" data-size="65" class="size-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-cinema-bg border border-cinema-border text-slate-300 hover:border-sky-400/50 transition">
+              65”
+            </button>
+            <button type="button" data-size="75" class="size-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-cinema-bg border border-cinema-border text-slate-300 hover:border-sky-400/50 transition">
+              75”
+            </button>
+            <button type="button" data-size="85" class="size-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-cinema-bg border border-cinema-border text-slate-300 hover:border-sky-400/50 transition">
+              85”
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. FILTRO POR TECNOLOGIA -->
+        <div class="space-y-1.5">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+            Tecnologia do Painel
+          </span>
+          <div id="techFilterGroup" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button type="button" data-tech="all" class="tech-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition">
+              Todas
+            </button>
+            <button type="button" data-tech="SQD/QD-Mini LED" class="tech-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-cinema-bg border border-cinema-border text-slate-300 hover:border-emerald-400/50 transition">
+              SQD/QD-Mini LED
+            </button>
+            <button type="button" data-tech="QNED/Neo Mini LED" class="tech-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-cinema-bg border border-cinema-border text-slate-300 hover:border-emerald-400/50 transition">
+              QNED/Neo Mini LED
+            </button>
+            <button type="button" data-tech="QLED" class="tech-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-cinema-bg border border-cinema-border text-slate-300 hover:border-emerald-400/50 transition">
+              QLED
+            </button>
+            <button type="button" data-tech="Crystal UHD" class="tech-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-cinema-bg border border-cinema-border text-slate-300 hover:border-emerald-400/50 transition">
+              Crystal UHD
+            </button>
+            <button type="button" data-tech="OLED" class="tech-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-cinema-bg border border-cinema-border text-slate-300 hover:border-emerald-400/50 transition">
+              OLED
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACORDEÃO DA METODOLOGIA (SEM SOM INTEGRADO) -->
+      <section class="bg-cinema-card/85 border border-cinema-border rounded-2xl overflow-hidden">
+        <button
+          type="button"
+          id="methodologyToggle"
+          aria-expanded="false"
+          class="w-full px-3.5 py-2.5 flex items-center justify-between text-left hover:bg-cinema-cardHover/50 transition"
+        >
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-6 h-6 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-xs font-extrabold shrink-0">
+              %
+            </span>
+            <div class="min-w-0">
+              <h2 class="text-xs font-bold text-slate-100 truncate">Fórmula do Score (Som 0% • Home Theater)</h2>
+              <p class="text-[11px] text-slate-400 truncate">Imagem 35% • Tech 25% • Preço 20% • Palmas 20%</p>
+            </div>
+          </div>
+          <svg id="methodologyChevron" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+
+        <div id="methodologyContent" class="hidden px-3.5 pb-3.5 pt-1 border-t border-cinema-border/70 space-y-2 text-xs">
+          <p class="text-[11px] text-sky-300 bg-sky-500/10 border border-sky-500/20 rounded-xl px-2.5 py-2">
+            Como você usará <strong>Home Theater dedicado via HDMI eARC</strong>, o alto-falante interno da TV foi zerado para beneficiar telas maiores e melhor imagem.
+          </p>
+
+          <div class="grid grid-cols-1 gap-2">
+            <div class="bg-cinema-bg/80 p-2.5 rounded-xl border border-cinema-border/60">
+              <div class="flex justify-between font-bold text-amber-400 mb-0.5">
+                <span>1. Qualidade de Imagem & Cinema</span>
+                <span>35%</span>
+              </div>
+              <p class="text-slate-400 text-[11px]">Contraste no escuro, brilho HDR para esportes de dia e fidelidade de cores.</p>
+            </div>
+
+            <div class="bg-cinema-bg/80 p-2.5 rounded-xl border border-cinema-border/60">
+              <div class="flex justify-between font-bold text-sky-400 mb-0.5">
+                <span>2. Tecnologias & Painel (eARC)</span>
+                <span>25%</span>
+              </div>
+              <p class="text-slate-400 text-[11px]">Mini LED/OLED/QLED, taxa Hz (60 a 165Hz), Dolby Vision/HDR10+ e passagem de áudio eARC.</p>
+            </div>
+
+            <div class="bg-cinema-bg/80 p-2.5 rounded-xl border border-cinema-border/60">
+              <div class="flex justify-between font-bold text-emerald-400 mb-0.5">
+                <span>3. Custo-Benefício (Preço vs. Tela)</span>
+                <span>20%</span>
+              </div>
+              <p class="text-slate-400 text-[11px]">Entrega de polegadas (65” a 85”) e recursos por real investido no mercado nacional.</p>
+            </div>
+
+            <div class="bg-cinema-bg/80 p-2.5 rounded-xl border border-cinema-border/60">
+              <div class="flex justify-between font-bold text-purple-400 mb-0.5">
+                <span>4. Manutenção & Durabilidade Palmas-TO</span>
+                <span>20%</span>
+              </div>
+              <p class="text-slate-400 text-[11px]">Assistência autorizada local (LG/Samsung vs TCL) e resistência ao uso diário sem burn-in.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. BARRA DE ORDENAÇÃO -->
+      <div class="flex items-center justify-between gap-2 pt-0.5">
+        <span class="text-[11px] font-semibold text-slate-400 shrink-0">
+          Ordenar por:
+        </span>
+
+        <div class="inline-flex bg-cinema-card border border-cinema-border rounded-xl p-1 gap-1">
+          <button
+            type="button"
+            data-sort="score"
+            class="sort-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-amber-500 text-slate-950 transition"
+          >
+            Maior Score
+          </button>
+          <button
+            type="button"
+            data-sort="price"
+            class="sort-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-slate-300 hover:text-white transition"
+          >
+            Menor Preço
+          </button>
+          <button
+            type="button"
+            data-sort="size"
+            class="sort-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-slate-300 hover:text-white transition"
+          >
+            Maior Tela
+          </button>
+        </div>
+      </div>
+
+      <!-- LISTA DINÂMICA DE CARDS DAS TVs -->
+      <section id="tvListContainer" aria-label="Ranking de TVs" class="space-y-3">
+        <!-- Cards injetados pelo JavaScript -->
+      </section>
+
+      <!-- ESTADO VAZIO (QUANDO COMBINAÇÃO DE FILTROS NÃO RETORNA MODELOS) -->
+      <section id="emptyState" class="hidden bg-cinema-card border border-cinema-border rounded-2xl p-6 text-center space-y-3">
+        <div class="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center mx-auto">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+        <h3 class="text-sm font-bold text-white">Nenhuma TV encontrada com esses filtros</h3>
+        <p class="text-xs text-slate-400 leading-relaxed max-w-xs mx-auto">
+          Tente aumentar o orçamento no slider acima ou limpar os filtros de tamanho e tecnologia para ver todas as opções.
+        </p>
+        <button
+          type="button"
+          id="resetAllFiltersBtn"
+          class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition active:scale-95"
+        >
+          Mostrar todas as 15 TVs
+        </button>
+      </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="px-4 pt-6 pb-2 text-center text-[11px] text-slate-500 space-y-1">
+      <p>Modelos verificados em lojas oficiais no Brasil (ML Oficial, Magalu, Casas Bahia, Loja TCL, Loja Samsung).</p>
+      <p>Pesos: Imagem 35% • Tech/eARC 25% • Custo-Benefício 20% • Palmas-TO 20%.</p>
+    </footer>
+
+  </div>
+
+  <script>
+    /**
+     * Pesos oficiais da metodologia (Soma = 1.00 / 100%, Som = 0%)
+     */
+    const WEIGHTS = {
+      imagem: 0.35,
+      tech: 0.25,
+      custoBeneficio: 0.20,
+      palmas: 0.20
+    };
+
+    /**
+     * Base de 15 TVs verificadas em estoque oficial no varejo brasileiro
+     */
+    const RAW_TVS_DATA = [
+      {
+        id: "tcl-75q7dpro",
+        name: "TCL 75Q7DPRO SQD-Mini LED 4K",
+        brand: "TCL",
+        size: 75,
+        tier: "Tier S",
+        tierStyle: "gold",
+        techCategory: "SQD/QD-Mini LED",
+        techLabel: "SQD-Mini LED • 144Hz • 2.000 nits",
+        retailers: "Loja TCL • Mercado Livre Oficial • Magalu",
+        price: 7450,
+        scores: { imagem: 9.4, tech: 9.6, custoBeneficio: 9.2, palmas: 8.2 },
+        summary: "Dolby Vision IQ, 4 HDMI eARC e Google TV. Painel muito brilhante para esportes de dia e cinema no escuro sem burn-in, com rede autorizada menor em Palmas."
+      },
+      {
+        id: "tcl-75c7l",
+        name: "TCL 75C7L SQD-Mini LED 4K",
+        brand: "TCL",
+        size: 75,
+        tier: "Tier S",
+        tierStyle: "gold",
+        techCategory: "SQD/QD-Mini LED",
+        techLabel: "SQD-Mini LED • 144Hz • 1.352 zonas",
+        retailers: "Mercado Livre Oficial • Loja TCL (estoque oscilante)",
+        price: 8990,
+        scores: { imagem: 9.7, tech: 9.7, custoBeneficio: 8.3, palmas: 8.2 },
+        summary: "Topo de brilho (3.000 nits), 1.352 zonas de escurecimento, Dolby Vision e Google TV. Imbatível em contraste Mini LED, mas mais cara e com estoque oscilante."
+      },
+      {
+        id: "lg-75mrgb85bsc",
+        name: "LG 75MRGB85BSC Mini RGB evo AI 4K",
+        brand: "LG",
+        size: 75,
+        tier: "Tier S",
+        tierStyle: "cyan",
+        techCategory: "QNED/Neo Mini LED",
+        techLabel: "Mini RGB evo • 120Hz • Alpha 8 Gen3",
+        retailers: "Magalu • Mercado Livre Oficial",
+        price: 8450,
+        scores: { imagem: 9.1, tech: 9.0, custoBeneficio: 8.1, palmas: 9.5 },
+        summary: "Dolby Vision, webOS 26 e controle Smart Magic muito fácil para os pais, unindo excelente imagem Mini LED ao pós-venda forte da LG em Palmas."
+      },
+      {
+        id: "tcl-65q7dpro",
+        name: "TCL 65Q7DPRO SQD-Mini LED 4K",
+        brand: "TCL",
+        size: 65,
+        tier: "Tier S",
+        tierStyle: "gold",
+        techCategory: "SQD/QD-Mini LED",
+        techLabel: "SQD-Mini LED • 144Hz • 2.000 nits",
+        retailers: "Loja TCL • Magalu • Mercado Livre Oficial",
+        price: 5800,
+        scores: { imagem: 9.3, tech: 9.5, custoBeneficio: 9.4, palmas: 8.2 },
+        summary: "Entrega toda a potência de 2.000 nits, Dolby Vision IQ, 144Hz nativos e 4 HDMI eARC da linha Q7D Pro por menos de R$ 6 mil se 65\" atender à sala."
+      },
+      {
+        id: "samsung-75m75h",
+        name: "Samsung 75M75H Mini LED 4K",
+        brand: "Samsung",
+        size: 75,
+        tier: "Tier A",
+        tierStyle: "emerald",
+        techCategory: "QNED/Neo Mini LED",
+        techLabel: "Mini LED • 120Hz Nativo • Tizen",
+        retailers: "Loja Samsung • Magalu",
+        price: 6300,
+        scores: { imagem: 8.6, tech: 8.4, custoBeneficio: 8.7, palmas: 9.6 },
+        summary: "Tizen com 7 anos de atualizações, HDMI eARC, painel Mini LED durável e excelente assistência Samsung em Palmas (sem Dolby Vision, usa HDR10+)."
+      },
+      {
+        id: "tcl-75a400m",
+        name: "TCL 75A400M QD-Mini LED 4K",
+        brand: "TCL",
+        size: 75,
+        tier: "Tier A",
+        tierStyle: "cyan",
+        techCategory: "SQD/QD-Mini LED",
+        techLabel: "QD-Mini LED • 144Hz • 700 nits",
+        retailers: "Mercado Livre Oficial • Magalu",
+        price: 6370,
+        scores: { imagem: 8.7, tech: 8.9, custoBeneficio: 8.9, palmas: 8.2 },
+        summary: "Ótima porta de entrada no mundo Mini LED de 75\" com 144Hz nativos, Dolby Vision, HDR10+ e Google TV, custando R$ 1.000 a menos que a 75Q7DPRO."
+      },
+      {
+        id: "lg-65mrgb85bsc",
+        name: "LG 65MRGB85BSC Mini RGB evo AI 4K",
+        brand: "LG",
+        size: 65,
+        tier: "Tier A",
+        tierStyle: "cyan",
+        techCategory: "QNED/Neo Mini LED",
+        techLabel: "Mini RGB evo • 120Hz • Dolby Vision",
+        retailers: "Mercado Livre Oficial • Magalu",
+        price: 5790,
+        scores: { imagem: 9.0, tech: 8.9, custoBeneficio: 8.7, palmas: 9.5 },
+        summary: "Combina contraste Mini LED, 120Hz nativos, webOS 26 com controle ponteiro Smart Magic e assistência local LG consolidada em Palmas."
+      },
+      {
+        id: "tcl-65c6k",
+        name: "TCL 65C6K QD-Mini LED 4K",
+        brand: "TCL",
+        size: 65,
+        tier: "Tier A",
+        tierStyle: "emerald",
+        techCategory: "SQD/QD-Mini LED",
+        techLabel: "QD-Mini LED • 144Hz • HVA Matte",
+        retailers: "Mercado Livre Oficial • Casas Bahia • Magalu",
+        price: 4700,
+        scores: { imagem: 8.5, tech: 8.8, custoBeneficio: 9.3, palmas: 8.2 },
+        summary: "Tela HVA Matte antirreflexo excelente para sala iluminada, 144Hz nativos, Dolby Vision e Google TV por menos de R$ 4.800."
+      },
+      {
+        id: "lg-75qned70bsa",
+        name: "LG 75QNED70BSA QNED Mini LED 4K",
+        brand: "LG",
+        size: 75,
+        tier: "Tier B",
+        tierStyle: "emerald",
+        techCategory: "QNED/Neo Mini LED",
+        techLabel: "QNED Mini LED • 60Hz • Alpha 7 Gen9",
+        retailers: "Magalu • Casas Bahia • Mercado Livre",
+        price: 5050,
+        scores: { imagem: 8.0, tech: 7.7, custoBeneficio: 9.0, palmas: 9.5 },
+        summary: "Super amigável para os pais pelo controle Smart Magic e webOS 26, com 75\" e assistência forte em Palmas, mas painel limitado a 60Hz nativos."
+      },
+      {
+        id: "tcl-85p8l",
+        name: "TCL 85P8L QLED HVA 4K",
+        brand: "TCL",
+        size: 85,
+        tier: "Tier B",
+        tierStyle: "cyan",
+        techCategory: "QLED",
+        techLabel: "QLED HVA • 144Hz VRR • 450 nits",
+        retailers: "Loja TCL • Mercado Livre Oficial",
+        price: 7460,
+        scores: { imagem: 8.2, tech: 8.5, custoBeneficio: 8.8, palmas: 8.0 },
+        summary: "Tela gigante de 85\" com painel HVA de bom contraste, Dolby Vision, HDR10+ e Google TV pelo preço de uma 75\" Mini LED (brilho mais modesto de 450 nits)."
+      },
+      {
+        id: "tcl-75p7l",
+        name: "TCL 75P7L QLED HVA 4K",
+        brand: "TCL",
+        size: 75,
+        tier: "Tier B",
+        tierStyle: "emerald",
+        techCategory: "QLED",
+        techLabel: "QLED HVA • 60Hz Nativo (120Hz DLG)",
+        retailers: "Loja TCL • Casas Bahia • Magalu",
+        price: 4880,
+        scores: { imagem: 7.9, tech: 7.8, custoBeneficio: 9.2, palmas: 8.2 },
+        summary: "Excelente custo-benefício em 75\" abaixo de R$ 5 mil com Dolby Vision, HDR10+ e Google TV (os 120Hz são via software DLG em 1440p; painel nativo é 60Hz)."
+      },
+      {
+        id: "samsung-65m75h",
+        name: "Samsung 65M75H Mini LED 4K",
+        brand: "Samsung",
+        size: 65,
+        tier: "Tier B",
+        tierStyle: "emerald",
+        techCategory: "QNED/Neo Mini LED",
+        techLabel: "Mini LED • 120Hz Nativo • Tizen",
+        retailers: "Loja Samsung • Magalu",
+        price: 4520,
+        scores: { imagem: 8.5, tech: 8.3, custoBeneficio: 9.0, palmas: 9.6 },
+        summary: "Mini LED de 120Hz reais, Tizen com 7 anos de atualizações, HDMI eARC e manutenção tranquila em Palmas (sem Dolby Vision)."
+      },
+      {
+        id: "lg-65qned70bsa",
+        name: "LG 65QNED70BSA QNED Mini LED 4K",
+        brand: "LG",
+        size: 65,
+        tier: "Tier B",
+        tierStyle: "slate",
+        techCategory: "QNED/Neo Mini LED",
+        techLabel: "QNED Mini LED • 60Hz • Smart Magic",
+        retailers: "Casas Bahia • Magalu • Mercado Livre",
+        price: 3999,
+        scores: { imagem: 7.9, tech: 7.6, custoBeneficio: 9.2, palmas: 9.5 },
+        summary: "Opção mais acessível da lista abaixo de R$ 4 mil com controle Smart Magic intuitivo para os pais e suporte técnico LG consolidado em Palmas."
+      },
+      {
+        id: "samsung-75u8600f",
+        name: "Samsung 75U8600F / 75U8000H Crystal UHD",
+        brand: "Samsung",
+        size: 75,
+        tier: "Entrada",
+        tierStyle: "slate",
+        techCategory: "Crystal UHD",
+        techLabel: "Crystal UHD LED • 60Hz • Tizen 7 anos",
+        retailers: "Loja Samsung • Mercado Livre • Casas Bahia",
+        price: 5060,
+        scores: { imagem: 7.1, tech: 6.9, custoBeneficio: 8.1, palmas: 9.6 },
+        summary: "Linha de entrada LED confiável com HDMI eARC, 7 anos de Tizen e pós-venda forte em Palmas, mas fica atrás das Mini LEDs em contraste no escuro."
+      },
+      {
+        id: "lg-65oled-c6",
+        name: "LG OLED evo C6 65” 4K",
+        brand: "LG",
+        size: 65,
+        tier: "OLED Ref.",
+        tierStyle: "purple",
+        techCategory: "OLED",
+        techLabel: "OLED evo • 120Hz/165Hz • Alpha 11 Gen3",
+        retailers: "Magalu • Lojas Oficiais",
+        price: 9800,
+        scores: { imagem: 9.9, tech: 9.8, custoBeneficio: 7.2, palmas: 6.2 },
+        summary: "Preto perfeito e Dolby Vision insuperáveis, mas penalizada pelo risco de burn-in em uso diário de canais abertos pelos pais e custo alto de painel fora da garantia."
+      }
+    ];
+
+    /**
+     * Calcula matematicamente o score final ponderado (0 a 10) a partir dos 4 critérios
+     */
+    const TVS_DATA = RAW_TVS_DATA.map((tv) => {
+      const exactScore =
+        tv.scores.imagem * WEIGHTS.imagem +
+        tv.scores.tech * WEIGHTS.tech +
+        tv.scores.custoBeneficio * WEIGHTS.custoBeneficio +
+        tv.scores.palmas * WEIGHTS.palmas;
+
+      return {
+        ...tv,
+        finalScore: Number(exactScore.toFixed(2))
+      };
+    });
+
+    // Estado reativo dos filtros
+    const state = {
+      maxBudget: 10500,
+      size: "all",
+      tech: "all",
+      sort: "score" // 'score' | 'price' | 'size'
+    };
+
+    // Referências DOM
+    const budgetSlider = document.getElementById("budgetSlider");
+    const budgetDisplay = document.getElementById("budgetDisplay");
+    const visibleCountEl = document.getElementById("visibleCount");
+    const tvListContainer = document.getElementById("tvListContainer");
+    const emptyState = document.getElementById("emptyState");
+    const presetButtons = document.querySelectorAll(".preset-btn");
+    const sizePills = document.querySelectorAll(".size-pill");
+    const techPills = document.querySelectorAll(".tech-pill");
+    const sortButtons = document.querySelectorAll(".sort-btn");
+    const methodologyToggle = document.getElementById("methodologyToggle");
+    const methodologyContent = document.getElementById("methodologyContent");
+    const methodologyChevron = document.getElementById("methodologyChevron");
+    const resetAllFiltersBtn = document.getElementById("resetAllFiltersBtn");
+
+    function formatBRL(value) {
+      return value.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL",
+        maximumFractionDigits: 0
+      });
+    }
+
+    function getTierBadgeClasses(styleKey) {
+      switch (styleKey) {
+        case "gold":
+          return "bg-amber-500/20 text-amber-300 border-amber-400/50";
+        case "cyan":
+          return "bg-sky-500/20 text-sky-300 border-sky-400/40";
+        case "emerald":
+          return "bg-emerald-500/20 text-emerald-300 border-emerald-400/40";
+        case "purple":
+          return "bg-purple-500/20 text-purple-300 border-purple-400/40";
+        default:
+          return "bg-slate-700/45 text-slate-300 border-slate-600/50";
+      }
+    }
+
+    function updateSliderVisual() {
+      const min = Number(budgetSlider.min);
+      const max = Number(budgetSlider.max);
+      const val = Number(state.maxBudget);
+      const pct = ((val - min) / (max - min)) * 100;
+      budgetSlider.style.background = `linear-gradient(to right, #F59E0B 0%, #F59E0B ${pct}%, #222A3A ${pct}%, #222A3A 100%)`;
+
+      if (val >= 10500) {
+        budgetDisplay.innerHTML = `Todas <span class="text-amber-400">(até ${formatBRL(val)})</span>`;
+      } else {
+        budgetDisplay.innerHTML = `Até <span class="text-amber-400">${formatBRL(val)}</span>`;
+      }
+
+      presetButtons.forEach((btn) => {
+        const preset = Number(btn.dataset.preset);
+        if (preset === val) {
+          btn.className = "preset-btn py-1.5 px-1 rounded-xl text-[11px] font-bold bg-amber-500/20 border border-amber-500/60 text-amber-300 active:scale-95 transition";
+        } else {
+          btn.className = "preset-btn py-1.5 px-1 rounded-xl text-[11px] font-semibold bg-cinema-bg border border-cinema-border text-slate-300 active:scale-95 transition";
+        }
+      });
+    }
+
+    function updatePillsVisual() {
+      sizePills.forEach((pill) => {
+        const isActive = pill.dataset.size === state.size;
+        pill.className = isActive
+          ? "size-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-500 text-slate-950 transition"
+          : "size-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-cinema-bg border border-cinema-border text-slate-300 hover:border-sky-400/50 transition";
+      });
+
+      techPills.forEach((pill) => {
+        const isActive = pill.dataset.tech === state.tech;
+        pill.className = isActive
+          ? "tech-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition"
+          : "tech-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-cinema-bg border border-cinema-border text-slate-300 hover:border-emerald-400/50 transition";
+      });
+
+      sortButtons.forEach((btn) => {
+        const isActive = btn.dataset.sort === state.sort;
+        btn.className = isActive
+          ? "sort-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-amber-500 text-slate-950 transition"
+          : "sort-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-slate-300 hover:text-white transition";
+      });
+    }
+
+    function renderProgressBar(label, weightLabel, score, colorClass) {
+      const pct = Math.min(100, Math.max(0, score * 10));
+      return `
+        <div class="space-y-1">
+          <div class="flex justify-between items-center text-[11px]">
+            <span class="text-slate-300 font-medium">${label} <span class="text-slate-500 text-[10px]">(${weightLabel})</span></span>
+            <span class="font-bold text-slate-100">${score.toFixed(1)}</span>
+          </div>
+          <div class="w-full h-1.5 bg-cinema-bg rounded-full overflow-hidden border border-slate-800/80">
+            <div class="h-full rounded-full ${colorClass}" style="width: ${pct}%"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTVList() {
+      // Filtragem combinada: Orçamento + Polegadas + Tecnologia
+      const filtered = TVS_DATA.filter((tv) => {
+        const matchPrice = tv.price <= state.maxBudget;
+        const matchSize = state.size === "all" || tv.size === Number(state.size);
+        const matchTech = state.tech === "all" || tv.techCategory === state.tech;
+        return matchPrice && matchSize && matchTech;
+      });
+
+      // Ordenação dinâmica
+      const sorted = [...filtered].sort((a, b) => {
+        if (state.sort === "price") {
+          return a.price - b.price || b.finalScore - a.finalScore;
+        }
+        if (state.sort === "size") {
+          return b.size - a.size || b.finalScore - a.finalScore;
+        }
+        return b.finalScore - a.finalScore || a.price - b.price;
+      });
+
+      visibleCountEl.textContent = sorted.length;
+
+      if (sorted.length === 0) {
+        tvListContainer.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      tvListContainer.innerHTML = sorted
+        .map((tv, idx) => {
+          const rank = idx + 1;
+          const isFirst = rank === 1;
+
+          const cardBorder = isFirst
+            ? "border-amber-500/65 shadow-[0_6px_28px_rgba(245,158,11,0.13)]"
+            : "border-cinema-border";
+
+          const rankStyle = isFirst
+            ? "bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 font-black shadow"
+            : rank === 2
+            ? "bg-slate-200 text-slate-900 font-extrabold"
+            : rank === 3
+            ? "bg-amber-700/85 text-amber-100 font-extrabold"
+            : "bg-cinema-bg text-slate-300 border border-cinema-border font-bold";
+
+          return `
+            <article class="tv-card-anim bg-cinema-card border ${cardBorder} rounded-2xl p-3.5 space-y-3">
+              <!-- Linha Superior: Posição, Tier, Tamanho e Score -->
+              <div class="flex items-start justify-between gap-2.5">
+                <div class="space-y-1.5 min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-lg text-xs ${rankStyle}">
+                      #${rank}
+                    </span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold border ${getTierBadgeClasses(tv.tierStyle)}">
+                      ${tv.tier}
+                    </span>
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-black bg-sky-500/15 text-sky-300 border border-sky-500/30">
+                      ${tv.size}”
+                    </span>
+                  </div>
+
+                  <h3 class="text-[15px] font-extrabold text-white leading-snug">
+                    ${tv.name}
+                  </h3>
+
+                  <!-- Tecnologia e Lojas Oficiais no Brasil -->
+                  <div class="space-y-1 pt-0.5">
+                    <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold bg-cinema-bg text-slate-300 border border-cinema-border">
+                      ${tv.techLabel}
+                    </span>
+                    <div class="flex items-center gap-1 text-[10px] text-emerald-300/90 font-medium">
+                      <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+                      <span class="truncate">${tv.retailers}</span>
+                    </div>
+                  </div>
+
+                  <div class="pt-0.5 flex items-baseline gap-1.5">
+                    <span class="text-base font-black text-emerald-400">${formatBRL(tv.price)}</span>
+                    <span class="text-[10px] text-slate-400">média Pix/à vista</span>
+                  </div>
+                </div>
+
+                <!-- Placar de Nota Final Ponderada -->
+                <div class="shrink-0 bg-cinema-bg border border-cinema-border rounded-2xl px-3 py-2 text-center min-w-[74px]">
+                  <span class="block text-[9px] font-bold uppercase tracking-wider text-slate-400">Score</span>
+                  <span class="text-xl font-black ${isFirst ? "text-amber-400" : "text-sky-400"} leading-none mt-1 block">
+                    ${tv.finalScore.toFixed(2)}
+                  </span>
+                  <span class="text-[10px] text-slate-500 font-medium">/ 10</span>
+                </div>
+              </div>
+
+              <!-- 4 Barras de Critérios Ponderados -->
+              <div class="grid grid-cols-1 gap-2 pt-0.5">
+                ${renderProgressBar("Imagem & Brilho", "35%", tv.scores.imagem, "bg-amber-400")}
+                ${renderProgressBar("Tecnologias & Painel/eARC", "25%", tv.scores.tech, "bg-sky-400")}
+                ${renderProgressBar("Custo-Benefício", "20%", tv.scores.custoBeneficio, "bg-emerald-400")}
+                ${renderProgressBar("Manutenção Palmas-TO", "20%", tv.scores.palmas, "bg-purple-400")}
+              </div>
+
+              <!-- Resumo Prático (Uso dos Pais + Home Theater eARC) -->
+              <p class="text-[11px] text-slate-300 bg-cinema-bg/80 border border-cinema-border/70 rounded-xl px-3 py-2 leading-relaxed">
+                ${tv.summary}
+              </p>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function syncUI() {
+      updateSliderVisual();
+      updatePillsVisual();
+      renderTVList();
+    }
+
+    // Eventos do Slider de Orçamento
+    budgetSlider.addEventListener("input", (e) => {
+      state.maxBudget = Number(e.target.value);
+      syncUI();
+    });
+
+    // Atalhos rápidos de orçamento
+    presetButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.maxBudget = Number(btn.dataset.preset);
+        budgetSlider.value = state.maxBudget;
+        syncUI();
+      });
+    });
+
+    // Filtro de Polegadas
+    sizePills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        state.size = pill.dataset.size;
+        syncUI();
+      });
+    });
+
+    // Filtro de Tecnologia
+    techPills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        state.tech = pill.dataset.tech;
+        syncUI();
+      });
+    });
+
+    // Ordenação
+    sortButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.sort = btn.dataset.sort;
+        syncUI();
+      });
+    });
+
+    // Botão de limpar filtros no estado vazio
+    resetAllFiltersBtn.addEventListener("click", () => {
+      state.maxBudget = 10500;
+      state.size = "all";
+      state.tech = "all";
+      state.sort = "score";
+      budgetSlider.value = 10500;
+      syncUI();
+    });
+
+    // Acordeão da fórmula de pesos
+    methodologyToggle.addEventListener("click", () => {
+      const expanded = methodologyToggle.getAttribute("aria-expanded") === "true";
+      methodologyToggle.setAttribute("aria-expanded", String(!expanded));
+      methodologyContent.classList.toggle("hidden");
+      methodologyChevron.style.transform = expanded ? "rotate(0deg)" : "rotate(180deg)";
+    });
+
+    // Inicializa aplicação
+    window.addEventListener("DOMContentLoaded", syncUI);
+  </script>
+</body>
+</html>
